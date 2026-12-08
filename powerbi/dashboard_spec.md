@@ -1,20 +1,39 @@
-# Power BI dashboard specification
+# Power BI Dashboard Specification — E-Commerce
 
-Import data/processed/analysis_dataset.csv after running the notebook.
+## Data model
+Import `data/orders.csv`. Set `order_date` to Date, IDs to appropriate whole-number/text types, and quantity/unit_price to numeric. Create a Date table and relate it one-to-many to orders[order_date].
 
-## Page 1 — Executive overview
-KPI cards: revenue, order volume, category mix, average order value and customer value. Add a monthly trend line, segment contribution bar chart, date slicer and segment slicer.
+## Core DAX measures
+```DAX
+Gross Revenue = SUMX(orders, orders[quantity] * orders[unit_price])
+Total Orders = DISTINCTCOUNT(orders[order_id])
+Unique Customers = DISTINCTCOUNT(orders[customer_id])
+Units Sold = SUM(orders[quantity])
+Average Order Value = DIVIDE([Gross Revenue], [Total Orders])
+Revenue per Customer = DIVIDE([Gross Revenue], [Unique Customers])
+```
 
-## Page 2 — Segment analysis
-Compare online retail segments using ranked bars, a detail table, drill-through and tooltips with KPI definitions.
+For repeat customers, create a customer-level summary with distinct order count, then calculate repeat customers and repeat customer rate. Compare with the notebook output.
 
-## Page 3 — Drivers and detail
-Add distributions of numeric measures, cohort/category comparisons and an insights panel with assumptions.
+## Page 1 — Executive Overview
+- KPI cards: Gross Revenue, Total Orders, AOV, Unique Customers, Units Sold
+- Monthly revenue line chart
+- Revenue by category bar chart
+- Slicers: date, region and category
 
-## Example measures
-- Total Records = COUNTROWS('Data')
-- Distinct Records = DISTINCTCOUNT('Data'[record_id])
-- Total Value = SUM('Data'[total])
-- Average Value = AVERAGE('Data'[total])
+## Page 2 — Product & Region
+- Category revenue and units matrix
+- Regional revenue and AOV ranking
+- Category share by region
 
-Reconcile totals against Python and SQL. Clearly label the sample as synthetic. Save the finished report as a PBIX in Power BI Desktop.
+## Page 3 — Customer Insights
+- Repeat vs one-time customer counts
+- Customer revenue distribution
+- RFM segment matrix using notebook export
+- Top-customer table (use anonymized IDs only)
+
+## Validation checklist
+1. Reconcile gross revenue and distinct orders with SQL and Python.
+2. Check date relationships and filter interactions.
+3. Label the data as synthetic.
+4. Save as `dashboard/ecommerce_sales_analytics.pbix` in Power BI Desktop.
