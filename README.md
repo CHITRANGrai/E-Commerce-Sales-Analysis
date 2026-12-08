@@ -45,3 +45,21 @@ Synthetic data only. Discounts, refunds, taxes, shipping, product costs and mark
 
 ## Author
 Chitrang
+
+## Measured findings (synthetic dataset)
+
+The notebook was executed successfully against the included synthetic dataset (855 order-line records). The following figures are calculated from the committed CSV; they are portfolio demonstration results, not real company performance.
+
+- **Extended sales revenue:** $318,168.78, calculated as quantity × unit price across all order lines.
+- **Revenue per order line:** $372.13 (not average order value; the file contains order lines and may repeat order IDs).
+- **Largest category by revenue:** Electronics, $135,431.27 (42.6% of revenue).
+- **Regional revenue:** East $85,426.21; South $80,222.77; North $76,431.84; West $76,087.96.
+- **Highest revenue month:** May 2024, $36,010.37.
+
+**Interpretation:** Electronics is the largest revenue contributor in this sample. Regional totals are relatively close, so the dashboard should show category mix and monthly movement alongside regional comparisons.
+
+> Data is synthetic. Findings are descriptive and should not be presented as real business results.
+
+## Power BI report status
+
+The report layout and DAX measures are specified in [powerbi/dashboard_spec.md](powerbi/dashboard_spec.md). A genuine Power BI Desktop report (.pbix) and screenshots have not yet been added.
