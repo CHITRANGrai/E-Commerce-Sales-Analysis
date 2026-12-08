@@ -1,27 +1,25 @@
-# E-Commerce Sales Analysis
+# E-Commerce Sales Analytics
 
-End-to-end sales analytics using Python and SQL. The project generates a reproducible synthetic order dataset, calculates revenue KPIs, explores category/region performance, and exports chart-ready summaries.
+A portfolio project using Python, SQL and Power BI to explore online retail data.
 
-## Stack
-Python, pandas, NumPy, Matplotlib, SQL; Power BI-ready CSV outputs.
+## Included
+- Jupyter notebook for data generation, quality checks, KPI analysis and charts
+- SQL query examples for aggregation and segmentation
+- Power BI dashboard specification
+- Business interpretation and responsible-use notes
 
-## Run
-```bash
-python -m venv .venv
-# Windows: .venv\Scripts\activate
-# macOS/Linux: source .venv/bin/activate
-pip install -r requirements.txt
-python src/analysis.py
-```
+## Data notice
+The notebook generates synthetic demonstration data. Results are illustrative only and are not findings about a real organization or population.
 
-## Outputs
-`outputs/orders.csv`, `kpis.csv`, `monthly_revenue.csv`, `category_revenue.csv`, and PNG charts.
+## Run locally
+1. Create and activate a Python virtual environment.
+2. Install dependencies: pip install -r requirements.txt
+3. Start Jupyter Lab and open notebooks/01_analysis.ipynb.
+4. Run all cells. The notebook exports data/processed/analysis_dataset.csv.
+5. Follow powerbi/dashboard_spec.md to build a native PBIX report in Power BI Desktop.
 
-## Questions explored
-- What are total revenue, order count, and average order value?
-- Which product categories and regions contribute most?
-- How does revenue change month to month?
-- Which customers have the highest lifetime spend?
+## Tools
+Python, pandas, NumPy, Matplotlib, Jupyter, SQL and Microsoft Power BI.
 
-## Data
-Synthetic sample data generated with a fixed random seed. No real customer or payment data is used. Load the CSV outputs into Power BI for an interactive dashboard.
+## Author
+Chitrang
