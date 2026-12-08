@@ -25,9 +25,10 @@ python -m venv .venv
 # Windows: .venv\\Scripts\\activate
 # macOS/Linux: source .venv/bin/activate
 pip install -r requirements.txt
+cd notebooks
 jupyter lab
 ```
-Open `notebooks/01_analysis.ipynb` and run all cells. The notebook reads `../data/orders.csv` and writes processed tables to `data/processed/`.
+Open `01_analysis.ipynb` and run all cells. The notebook reads `../data/orders.csv` and writes processed tables to `../data/processed/`.
 
 ## KPI definitions
 - **Gross revenue:** sum of quantity × unit price.
