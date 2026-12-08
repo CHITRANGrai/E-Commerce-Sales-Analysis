@@ -1,25 +1,24 @@
 # E-Commerce Sales Analytics
 
-A portfolio project using Python, SQL and Power BI to explore online retail data.
+Portfolio analysis of online retail using Python, SQL and Power BI.
 
-## Included
-- Jupyter notebook for data generation, quality checks, KPI analysis and charts
-- SQL query examples for aggregation and segmentation
-- Power BI dashboard specification
-- Business interpretation and responsible-use notes
+## Deliverables
+- Jupyter notebook for synthetic data generation, cleaning, KPI analysis and visualization
+- SQL query examples in sql/
+- Power BI dashboard specification in powerbi/dashboard_spec.md
+- Business recommendations and validation checklist in docs/
 
-## Data notice
-The notebook generates synthetic demonstration data. Results are illustrative only and are not findings about a real organization or population.
+## KPIs
+revenue, order volume, category mix, average order value and customer value
 
 ## Run locally
-1. Create and activate a Python virtual environment.
-2. Install dependencies: pip install -r requirements.txt
-3. Start Jupyter Lab and open notebooks/01_analysis.ipynb.
-4. Run all cells. The notebook exports data/processed/analysis_dataset.csv.
-5. Follow powerbi/dashboard_spec.md to build a native PBIX report in Power BI Desktop.
+Install dependencies with pip install -r requirements.txt, launch Jupyter Lab, and run notebooks/01_analysis.ipynb. The notebook exports data/processed/analysis_dataset.csv.
 
-## Tools
-Python, pandas, NumPy, Matplotlib, Jupyter, SQL and Microsoft Power BI.
+## Data notice
+The notebook uses synthetic demonstration data only. Results are illustrative, not findings about a real organization or population. Validate all metrics before making decisions.
+
+## Power BI
+Follow the dashboard specification and create the native PBIX file in Power BI Desktop. PBIX binaries are not generated automatically by this repository.
 
 ## Author
 Chitrang
