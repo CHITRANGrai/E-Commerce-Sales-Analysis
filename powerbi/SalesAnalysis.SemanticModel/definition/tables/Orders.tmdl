@@ -1,0 +1,108 @@
+table Orders
+	lineageTag: 0bb916dc-55a3-40e8-863e-fdaacd3e38a8
+
+	column order_id
+		dataType: string
+		lineageTag: ee5873de-b0dc-4d12-8987-90f3575c57a8
+		summarizeBy: none
+		sourceColumn: order_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_date
+		dataType: dateTime
+		lineageTag: 22f02cd5-0f0d-49d3-b44d-feeaf6986737
+		formatString: "yyyy-MM-dd"
+		summarizeBy: none
+		sourceColumn: order_date
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_id
+		dataType: int64
+		lineageTag: 34a78474-695a-4623-8e8f-1d456888493a
+		formatString: "0"
+		summarizeBy: none
+		sourceColumn: customer_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_category
+		dataType: string
+		lineageTag: 4e0bd869-99bb-4e3a-b98c-f5de82c0bd14
+		summarizeBy: none
+		sourceColumn: product_category
+
+		annotation SummarizationSetBy = Automatic
+
+	column quantity
+		dataType: int64
+		lineageTag: f35e8ee1-51c4-431b-b36f-627a682eb49e
+		formatString: "0"
+		summarizeBy: sum
+		sourceColumn: quantity
+
+		annotation SummarizationSetBy = Automatic
+
+	column unit_price
+		dataType: double
+		lineageTag: 8fb5305e-8d95-4c68-9e01-17107482afba
+		formatString: "0.00"
+		summarizeBy: average
+		sourceColumn: unit_price
+
+		annotation SummarizationSetBy = Automatic
+
+	column region
+		dataType: string
+		lineageTag: f04ac4c8-9389-4a5d-90a6-9267dae7e712
+		summarizeBy: none
+		sourceColumn: region
+
+		annotation SummarizationSetBy = Automatic
+
+	column LineRevenue
+		dataType: double
+		lineageTag: 32f9c030-e4cf-4b4a-be70-7b07530edd14
+		formatString: "$#,0.00"
+		summarizeBy: sum
+		sourceColumn: LineRevenue
+
+		annotation SummarizationSetBy = Automatic
+
+	column Month
+		dataType: string
+		lineageTag: 0482c9bd-2231-4df8-8ab8-54a3e1fcc22d
+		summarizeBy: none
+		sourceColumn: Month
+
+		annotation SummarizationSetBy = Automatic
+
+	measure 'Extended sales' = SUM ( Orders[LineRevenue] )
+		formatString: "$#,0.00"
+		lineageTag: 14e4ec39-82f6-4a14-a4bf-2170b9918bb3
+
+	measure 'Order lines' = COUNTROWS ( Orders )
+		formatString: "#,0"
+		lineageTag: 7b33571e-c667-4c70-8561-c3b89b335554
+
+	measure 'Revenue per line' = DIVIDE ( [Extended sales], [Order lines] )
+		formatString: "$#,0.00"
+		lineageTag: 0a6075b3-6c00-474c-9695-647374d6bbff
+
+	measure Customers = DISTINCTCOUNT ( Orders[customer_id] )
+		formatString: "#,0"
+		lineageTag: 2dfd64cd-44f0-4767-8bf1-720934279188
+
+	partition Orders = m
+		mode: import
+		source =
+			let
+			    Source = Csv.Document(File.Contents("C:\\Users\\angry\\Downloads\\E-Commerce-Sales-Analysis\\data\\orders.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+			    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+			    Typed0 = Table.TransformColumnTypes(Promoted, {{"order_id", type text}, {"order_date", type date}, {"customer_id", Int64.Type}, {"product_category", type text}, {"quantity", Int64.Type}, {"unit_price", type number}, {"region", type text}}),
+			    WithRevenue = Table.AddColumn(Typed0, "LineRevenue", each [quantity] * [unit_price], type number),
+			    WithMonth = Table.AddColumn(WithRevenue, "Month", each Date.ToText([order_date], "yyyy-MM"), type text)
+			in
+			    WithMonth
+

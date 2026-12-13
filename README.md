@@ -4,6 +4,8 @@ An end-to-end retail analytics case study using **Python, PostgreSQL SQL and Pow
 
 **Live view:** https://ecommerce-sales-analysis-two.vercel.app
 
+**Power BI:** open `powerbi/SalesAnalysis.pbip` in Power BI Desktop and press Refresh. The query reads `data/orders.csv`. On another computer, set that file path under Transform data. Full file: 855 lines, extended sales $318,168.78, revenue per line $372.13. That figure is not an average order value, and there is no cost, so it is not profit. Highest month is May 2024 at $36,010.37.
+
 > **Dataset notice:** The included 855 order-line rows are generated synthetic data. They do not represent a real retailer or real customers.
 
 ## Business questions

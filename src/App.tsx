@@ -120,6 +120,7 @@ export default function App() {
       pinLabel={pin ? 'Clear pin' : 'Pin this slice'}
       onPin={() => setPin(pin ? null : { name: pills.map((item) => item.label).join(', ') || 'Full file', perLine, revenue })}
       onReset={reset}
+      powerBi="https://github.com/CHITRANGrai/E-Commerce-Sales-Analysis/tree/main/powerbi"
     >
       <Pills items={pills} />
       <Kpis items={[
