@@ -2,6 +2,8 @@
 
 An end-to-end retail analytics case study using **Python, PostgreSQL SQL and Power BI**. It examines order revenue, product categories, customer value, repeat purchasing and regional performance.
 
+**Live view:** https://ecommerce-sales-analysis-two.vercel.app
+
 > **Dataset notice:** The included 855 order-line rows are generated synthetic data. They do not represent a real retailer or real customers.
 
 ## Business questions
