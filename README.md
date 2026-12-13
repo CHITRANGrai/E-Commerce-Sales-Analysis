@@ -43,15 +43,6 @@ Import `data/orders.csv`, follow `powerbi/dashboard_spec.md`, validate measures 
 ## Caveats
 Synthetic data only. Discounts, refunds, taxes, shipping, product costs and marketing spend are not modeled. Findings are illustrative and do not establish causation.
 
-## Agent
-
-`agent/graph.py` classifies a question, retrieves one recorded finding, and asks a hosted chat model to quote it. A question about profit is handed off because cost is not in the table. The findings stay the ones calculated from `data/orders.csv`: $318,168.78 extended sales, Electronics at 42.6%, and May 2024 as the highest month.
-
-```bash
-pip install -r requirements-agent.txt
-python -m agent.run
-```
-
 ## Author
 Chitrang
 

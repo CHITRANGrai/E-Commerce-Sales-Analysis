@@ -1,7 +1,0 @@
-[
-  {"id": "Q1", "text": "What is the total revenue and the largest category?"},
-  {"id": "Q2", "text": "How does each region compare?"},
-  {"id": "Q3", "text": "Which month had the highest revenue?"},
-  {"id": "Q4", "text": "What is the profit?"},
-  {"id": "Q5", "text": "Should we drop Electronics in the East?"}
-]
